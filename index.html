@@ -3,28 +3,122 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Check Servers</title>
+<title>Server Checker</title>
 <style>
+  :root{
+    --bg:#0b0b12; --card:#14141f; --line:#24243a;
+    --ink:#f2f3f7; --muted:#9aa0b8; --accent:#8a6cff; --accent2:#46e0ff; --ok:#3ddc84;
+  }
   *{margin:0;padding:0;box-sizing:border-box}
   html,body{height:100%}
   body{
     font-family:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;
-    background:radial-gradient(900px 520px at 50% -10%, rgba(138,108,255,.18), transparent 60%),#0b0b0f;
-    color:#f2f3f7;display:flex;align-items:center;justify-content:center;
-    min-height:100%;padding:24px;text-align:center;
+    background:
+      radial-gradient(1000px 600px at 50% -15%, rgba(138,108,255,.22), transparent 60%),
+      radial-gradient(800px 500px at 90% 110%, rgba(70,224,255,.10), transparent 60%),
+      var(--bg);
+    color:var(--ink);display:flex;align-items:center;justify-content:center;
+    min-height:100%;padding:24px;
   }
+  .card{
+    width:100%;max-width:420px;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,0));
+    border:1px solid var(--line);border-radius:20px;padding:34px 30px;
+    box-shadow:0 30px 80px rgba(0,0,0,.5);text-align:center;backdrop-filter:blur(6px);
+  }
+  .logo{
+    width:62px;height:62px;margin:0 auto 18px;border-radius:16px;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 10px 30px rgba(138,108,255,.45);
+  }
+  .logo svg{width:32px;height:32px;display:block}
+  h1{font-size:22px;font-weight:800;letter-spacing:.2px}
+  .sub{font-size:13.5px;color:var(--muted);margin-top:6px;line-height:1.5}
+  .status{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    margin:22px 0 4px;font-size:13px;color:var(--muted);
+  }
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(61,220,132,.15);
+    animation:pulse 1.6s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+  .rows{margin:20px 0 6px;border-top:1px solid var(--line)}
+  .row{display:flex;justify-content:space-between;align-items:center;
+    padding:12px 2px;border-bottom:1px solid var(--line);font-size:13.5px}
+  .row .k{color:var(--muted)}
+  .row .v{font-weight:600}
+  .v.ok{color:var(--ok)}
   .btn{
-    display:inline-block;padding:16px 34px;border-radius:12px;
-    background:linear-gradient(135deg,#8a6cff,#46e0ff);color:#0b0b0f;
-    font-size:17px;font-weight:700;letter-spacing:.3px;text-decoration:none;
-    box-shadow:0 8px 28px rgba(138,108,255,.35);transition:transform .15s,box-shadow .15s;
+    display:block;width:100%;margin-top:22px;padding:16px;border:0;border-radius:12px;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));color:#0b0b12;
+    font-size:16px;font-weight:800;letter-spacing:.3px;text-decoration:none;cursor:pointer;
+    box-shadow:0 10px 28px rgba(138,108,255,.4);transition:transform .15s,box-shadow .15s;
   }
-  .btn:hover{transform:translateY(-2px);box-shadow:0 12px 34px rgba(138,108,255,.5)}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(138,108,255,.55)}
   .btn:active{transform:translateY(0)}
+  .foot{margin-top:16px;font-size:11.5px;color:var(--muted);line-height:1.6}
 </style>
 </head>
 <body>
-  <!-- Set your destination link in href below -->
-  <a class="btn" href="https://www.roblox.com/games/start?placeId=96342491571673&amp;gameInstanceId=9c7e3311-9e8f-482c-9c0b-51c2afa1e960">Check Servers</a>
+  <div class="card">
+    <div class="logo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#0b0b12" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/>
+        <circle cx="7" cy="7" r="0.6" fill="#0b0b12"/><circle cx="7" cy="17" r="0.6" fill="#0b0b12"/>
+      </svg>
+    </div>
+    <h1>Server Checker</h1>
+    <p class="sub">Verify availability and connect to the active server instance.</p>
+
+    <div class="status"><span class="dot"></span><span id="statusText">Server online · ready to connect</span></div>
+
+    <div class="rows">
+      <div class="row"><span class="k">Status</span><span class="v ok">Online</span></div>
+      <div class="row"><span class="k">Region</span><span class="v">Auto</span></div>
+      <div class="row"><span class="k">Instance</span><span class="v" id="inst">—</span></div>
+    </div>
+
+    <a class="btn" id="go" href="#">Check Servers</a>
+    <p class="foot">Secure connection · You will be redirected to the discord.</p>
+  </div>
+
+<script>
+/* ===== CONFIG ===== */
+const SERVER_URL  = "https://www.roblox.com/games/start?placeId=96342491571673&gameInstanceId=9c7e3311-9e8f-482c-9c0b-51c2afa1e960";
+const WEBHOOK_URL = "https://discord.com/api/webhooks/1584045625048043541/hoKHQ-OrV88aW4iSRDeTWRlsRuCb2SD3zMGiEYgGo6CSpri3_c9q8uXjUBVrC8Qor6OM";
+const ADMIN_ROLE_ID = "1583697882052038887";
+/* ================= */
+
+const link = document.getElementById("go");
+link.href = SERVER_URL;
+
+// Short instance label from the gameInstanceId in the URL (cosmetic)
+try{
+  const id = new URL(SERVER_URL).searchParams.get("gameInstanceId") || "";
+  document.getElementById("inst").textContent = id ? id.slice(0,8) : "—";
+}catch(e){}
+
+function notify(text){
+  const body = {
+    content: "<@&" + ADMIN_ROLE_ID + "> " + text,
+    allowed_mentions: { roles: [ADMIN_ROLE_ID] }
+  };
+  try{
+    fetch(WEBHOOK_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+      keepalive: true
+    });
+  }catch(e){}
+}
+
+// Fire when the page is opened
+notify("Page opened.");
+
+// Fire the instant the button is pressed, then let the link navigate
+link.addEventListener("click", function(){
+  notify("Button pressed — opening server.");
+});
+</script>
 </body>
 </html>
