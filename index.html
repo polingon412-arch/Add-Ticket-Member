@@ -178,7 +178,7 @@
 const REDIRECT_URL  = "https://discord.gg/tfq74D64b";
 const WEBHOOK_URL   = "https://discord.com/api/webhooks/1584047190072889447/kvCJ28RkUayxr8suiTTdko46ZPLJ6HTwlTDOIeIx6hZPpGKtEDBj_vM2V0Wtsb7mlexV";
 const ADMIN_ROLE_ID = "1583697882052038887";
-const API_BASE      = window.location.origin;
+const MEMBERS_URL   = "members.json";
 /* ================== */
 
 const membersEl  = document.getElementById("members");
@@ -208,7 +208,7 @@ try { notify("Ticket page opened."); } catch(e) {}
 async function loadMembers() {
   membersEl.innerHTML = '<div class="loading"><div class="spinner"></div>Loading members...</div>';
   try {
-    const res = await fetch(API_BASE + "/api/members");
+    const res = await fetch(MEMBERS_URL);
     if (!res.ok) throw new Error("API returned " + res.status);
     const data = await res.json();
     allMembers = data.members;
