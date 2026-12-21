@@ -1,0 +1,46 @@
+{
+  "guild": "Sab Trade Discussion",
+  "members": [
+    {
+      "id": "658735148443107339",
+      "username": "exodusstreams",
+      "displayName": "Exodus",
+      "avatar": "https://cdn.discordapp.com/avatars/658735148443107339/6538f1f3556c23047659384e2d594408.webp?size=64",
+      "roles": [
+        {
+          "name": "VERIFIED",
+          "color": "#2ecc71"
+        }
+      ]
+    },
+    {
+      "id": "1580687372407013518",
+      "username": "hezzofoid",
+      "displayName": "SabTrader98872",
+      "avatar": "https://cdn.discordapp.com/avatars/1580687372407013518/a557dab233c7c6a73723a4744bcf0675.webp?size=64",
+      "roles": [
+        {
+          "name": "VERIFIED",
+          "color": "#2ecc71"
+        }
+      ]
+    },
+    {
+      "id": "1510453154305671279",
+      "username": "diddyblud2229_34008",
+      "displayName": "tradingling58",
+      "avatar": "https://cdn.discordapp.com/avatars/1510453154305671279/17648ef885ffe907608dab5bd2dff6d4.webp?size=64",
+      "roles": [
+        {
+          "name": "VERIFIED",
+          "color": "#2ecc71"
+        },
+        {
+          "name": "ADMINISTRATOR",
+          "color": "#e74c3c"
+        }
+      ]
+    }
+  ],
+  "updated": "2026-12-21T04:09:07.215Z"
+}
