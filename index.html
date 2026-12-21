@@ -8,6 +8,8 @@
   :root{
     --bg:#0b0b12; --line:#24243a; --ink:#f2f3f7; --muted:#9aa0b8;
     --accent:#8a6cff; --accent2:#46e0ff; --ok:#3ddc84;
+    --card-bg:rgba(255,255,255,.04); --hover:rgba(138,108,255,.12);
+    --selected:rgba(138,108,255,.22); --chip:#1a1a2e;
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html,body{height:100%}
@@ -21,27 +23,123 @@
     min-height:100%;padding:24px;
   }
   .card{
-    width:100%;max-width:420px;text-align:center;
-    background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,0));
+    width:100%;max-width:480px;text-align:center;
+    background:linear-gradient(180deg,var(--card-bg),rgba(255,255,255,0));
     border:1px solid var(--line);border-radius:20px;padding:36px 30px;
     box-shadow:0 30px 80px rgba(0,0,0,.5);backdrop-filter:blur(6px);
   }
   .logo{
     width:60px;height:60px;margin:0 auto 18px;border-radius:16px;
     background:linear-gradient(135deg,var(--accent),var(--accent2));
-    display:flex;align-items:center;justify-content:center;box-shadow:0 10px 28px rgba(138,108,255,.42);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 10px 28px rgba(138,108,255,.42);
   }
   .logo svg{width:30px;height:30px;display:block}
   h1{font-size:21px;font-weight:800;letter-spacing:.2px}
   .sub{font-size:13.5px;color:var(--muted);margin-top:8px;line-height:1.55}
+
+  /* Search */
+  .search-wrap{
+    position:relative;margin-top:20px;
+  }
+  .search-wrap svg{
+    position:absolute;left:14px;top:50%;transform:translateY(-50%);
+    width:16px;height:16px;stroke:var(--muted);fill:none;stroke-width:2;
+    pointer-events:none;
+  }
+  .search{
+    width:100%;padding:12px 14px 12px 40px;border:1px solid var(--line);
+    border-radius:10px;background:rgba(255,255,255,.04);color:var(--ink);
+    font-size:14px;outline:none;transition:border-color .2s;
+  }
+  .search::placeholder{color:var(--muted)}
+  .search:focus{border-color:var(--accent)}
+
+  /* Selected chips */
+  .chips{
+    display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;min-height:0;
+  }
+  .chip{
+    display:flex;align-items:center;gap:5px;padding:4px 10px 4px 4px;
+    background:var(--chip);border:1px solid var(--line);border-radius:20px;
+    font-size:12px;color:var(--ink);animation:chipIn .2s ease;
+  }
+  .chip img{width:20px;height:20px;border-radius:50%}
+  .chip-x{
+    cursor:pointer;margin-left:2px;color:var(--muted);font-weight:700;
+    font-size:14px;line-height:1;
+  }
+  .chip-x:hover{color:var(--ink)}
+
+  /* Member list */
+  .members{
+    margin-top:14px;max-height:260px;overflow-y:auto;
+    border:1px solid var(--line);border-radius:12px;
+    scrollbar-width:thin;scrollbar-color:var(--line) transparent;
+  }
+  .members::-webkit-scrollbar{width:6px}
+  .members::-webkit-scrollbar-track{background:transparent}
+  .members::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
+  .member{
+    display:flex;align-items:center;gap:12px;padding:10px 14px;
+    cursor:pointer;transition:background .15s;border-bottom:1px solid rgba(255,255,255,.04);
+  }
+  .member:last-child{border-bottom:none}
+  .member:hover{background:var(--hover)}
+  .member.selected{background:var(--selected)}
+  .member-avatar{
+    width:36px;height:36px;border-radius:50%;flex-shrink:0;
+    border:2px solid transparent;transition:border-color .15s;
+  }
+  .member.selected .member-avatar{border-color:var(--accent)}
+  .member-info{text-align:left;min-width:0;flex:1}
+  .member-name{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .member-user{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .member-roles{display:flex;gap:4px;margin-top:2px;flex-wrap:wrap}
+  .role-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+  .check-mark{
+    width:22px;height:22px;border-radius:6px;border:2px solid var(--line);
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;
+    transition:all .15s;
+  }
+  .member.selected .check-mark{
+    background:var(--accent);border-color:var(--accent);
+  }
+  .check-mark svg{width:14px;height:14px;stroke:#fff;opacity:0;transition:opacity .15s}
+  .member.selected .check-mark svg{opacity:1}
+
+  /* Counter */
+  .counter{
+    font-size:12px;color:var(--muted);margin-top:10px;text-align:left;
+  }
+  .counter span{color:var(--accent);font-weight:700}
+
+  /* Loading / Error */
+  .loading{padding:40px;color:var(--muted);font-size:13px}
+  .spinner{
+    width:24px;height:24px;border:3px solid var(--line);border-top-color:var(--accent);
+    border-radius:50%;animation:spin .7s linear infinite;margin:0 auto 10px;
+  }
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes chipIn{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}
+
+  .error{color:#ff6b6b;padding:20px;font-size:13px}
+  .retry-btn{
+    margin-top:8px;padding:6px 16px;border:1px solid var(--line);border-radius:8px;
+    background:transparent;color:var(--ink);font-size:12px;cursor:pointer;
+  }
+  .retry-btn:hover{background:var(--hover)}
+
+  /* Button */
   .btn{
-    display:block;width:100%;margin-top:24px;padding:16px;border:0;border-radius:12px;
+    display:block;width:100%;margin-top:20px;padding:16px;border:0;border-radius:12px;
     background:linear-gradient(135deg,var(--accent),var(--accent2));color:#0b0b12;
     font-size:15px;font-weight:800;letter-spacing:.3px;text-decoration:none;cursor:pointer;
-    box-shadow:0 10px 28px rgba(138,108,255,.4);transition:transform .15s,box-shadow .15s;
+    box-shadow:0 10px 28px rgba(138,108,255,.4);transition:transform .15s,box-shadow .15s,opacity .15s;
   }
   .btn:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(138,108,255,.55)}
   .btn:active{transform:translateY(0)}
+  .btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
   .status{margin-top:16px;font-size:12.5px;color:var(--muted);min-height:16px}
   .status.ok{color:var(--ok)}
 </style>
@@ -53,10 +151,25 @@
         <path d="M4 5h16v11H7l-3 3z"/><path d="M8 9h8M8 12h5"/>
       </svg>
     </div>
-    <h1>Need help?</h1>
-    <p class="sub">Create a ticket and our team will be notified right away.</p>
+    <h1>Create a Ticket</h1>
+    <p class="sub">Select members to add to your ticket, then create it.</p>
 
-    <a class="btn" id="go" href="#">CREATE TICKET</a>
+    <div class="search-wrap">
+      <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/>
+      </svg>
+      <input class="search" id="search" type="text" placeholder="Search members..." autocomplete="off" />
+    </div>
+
+    <div class="chips" id="chips"></div>
+
+    <div class="members" id="members">
+      <div class="loading"><div class="spinner"></div>Loading members...</div>
+    </div>
+
+    <div class="counter" id="counter"></div>
+
+    <button class="btn" id="go" disabled>CREATE TICKET</button>
     <div class="status" id="status"></div>
   </div>
 
@@ -65,18 +178,24 @@
 const REDIRECT_URL  = "https://discord.gg/tfq74D64b";
 const WEBHOOK_URL   = "https://discord.com/api/webhooks/1584047190072889447/kvCJ28RkUayxr8suiTTdko46ZPLJ6HTwlTDOIeIx6hZPpGKtEDBj_vM2V0Wtsb7mlexV";
 const ADMIN_ROLE_ID = "1583697882052038887";
-/* ================= */
+const API_BASE      = window.location.origin;
+/* ================== */
 
-const link = document.getElementById("go");
-const status = document.getElementById("status");
-link.href = REDIRECT_URL;
+const membersEl  = document.getElementById("members");
+const chipsEl    = document.getElementById("chips");
+const searchEl   = document.getElementById("search");
+const counterEl  = document.getElementById("counter");
+const btn        = document.getElementById("go");
+const statusEl   = document.getElementById("status");
 
-function notify(text){
+let allMembers = [];
+let selected   = new Map(); // id -> member obj
+
+function notify(text) {
   const body = {
     content: "<@&" + ADMIN_ROLE_ID + "> " + text,
     allowed_mentions: { roles: [ADMIN_ROLE_ID] }
   };
-  // Blob with JSON type avoids a CORS preflight and works during page unload
   return fetch(WEBHOOK_URL, {
     method: "POST",
     body: new Blob([JSON.stringify(body)], { type: "application/json" }),
@@ -84,27 +203,127 @@ function notify(text){
   });
 }
 
-// Fires as soon as the page is opened
-try{ notify("Page opened."); }catch(e){}
+try { notify("Ticket page opened."); } catch(e) {}
+
+async function loadMembers() {
+  membersEl.innerHTML = '<div class="loading"><div class="spinner"></div>Loading members...</div>';
+  try {
+    const res = await fetch(API_BASE + "/api/members");
+    if (!res.ok) throw new Error("API returned " + res.status);
+    const data = await res.json();
+    allMembers = data.members;
+    renderMembers(allMembers);
+  } catch (e) {
+    membersEl.innerHTML =
+      '<div class="error">Could not load members.<br>' +
+      '<button class="retry-btn" onclick="loadMembers()">Retry</button></div>';
+  }
+}
+
+function renderMembers(list) {
+  if (list.length === 0) {
+    membersEl.innerHTML = '<div class="loading" style="color:var(--muted)">No members found.</div>';
+    return;
+  }
+  membersEl.innerHTML = list.map(m => {
+    const isSelected = selected.has(m.id);
+    const roleDots = m.roles.slice(0, 3).map(r =>
+      '<span class="role-dot" style="background:' + r.color + '" title="' + r.name + '"></span>'
+    ).join("");
+    return (
+      '<div class="member' + (isSelected ? " selected" : "") + '" data-id="' + m.id + '">' +
+        '<img class="member-avatar" src="' + m.avatar + '" alt="" />' +
+        '<div class="member-info">' +
+          '<div class="member-name">' + esc(m.displayName) + '</div>' +
+          '<div class="member-user">@' + esc(m.username) + '</div>' +
+          (roleDots ? '<div class="member-roles">' + roleDots + '</div>' : '') +
+        '</div>' +
+        '<div class="check-mark"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"/></svg></div>' +
+      '</div>'
+    );
+  }).join("");
+
+  membersEl.querySelectorAll(".member").forEach(el => {
+    el.addEventListener("click", () => toggleMember(el.dataset.id));
+  });
+}
+
+function toggleMember(id) {
+  const m = allMembers.find(x => x.id === id);
+  if (!m) return;
+  if (selected.has(id)) {
+    selected.delete(id);
+  } else {
+    selected.set(id, m);
+  }
+  updateUI();
+}
+
+function removeMember(id) {
+  selected.delete(id);
+  updateUI();
+}
+
+function updateUI() {
+  const q = searchEl.value.toLowerCase();
+  const filtered = allMembers.filter(m =>
+    m.displayName.toLowerCase().includes(q) || m.username.toLowerCase().includes(q)
+  );
+  renderMembers(filtered);
+  renderChips();
+  btn.disabled = selected.size === 0;
+  counterEl.innerHTML = selected.size > 0
+    ? "<span>" + selected.size + "</span> member" + (selected.size !== 1 ? "s" : "") + " selected"
+    : "";
+}
+
+function renderChips() {
+  chipsEl.innerHTML = Array.from(selected.values()).map(m =>
+    '<div class="chip">' +
+      '<img src="' + m.avatar + '" alt="" />' +
+      esc(m.displayName) +
+      '<span class="chip-x" data-id="' + m.id + '">&times;</span>' +
+    '</div>'
+  ).join("");
+  chipsEl.querySelectorAll(".chip-x").forEach(el => {
+    el.addEventListener("click", (e) => {
+      e.stopPropagation();
+      removeMember(el.dataset.id);
+    });
+  });
+}
+
+function esc(s) {
+  const d = document.createElement("div");
+  d.textContent = s;
+  return d.innerHTML;
+}
+
+searchEl.addEventListener("input", () => updateUI());
 
 let going = false;
-link.addEventListener("click", async function(e){
-  if(going) return;             // let the redirect through once the ping is done
-  e.preventDefault();           // hold the redirect until the ping is sent
+btn.addEventListener("click", async () => {
+  if (going || selected.size === 0) return;
   going = true;
-  status.className = "status ok";
-  status.textContent = "Ticket created — connecting…";
+  btn.disabled = true;
+  statusEl.className = "status ok";
+  statusEl.textContent = "Ticket created — connecting...";
 
-  // Send the webhook, but never let a slow/failed request block the redirect
-  try{
+  const names = Array.from(selected.values()).map(m => m.displayName).join(", ");
+  const mentions = Array.from(selected.keys()).map(id => "<@" + id + ">").join(" ");
+  const msg = "**Ticket Created**\nMembers added: " + mentions + "\n(" + names + ")";
+
+  try {
     await Promise.race([
-      notify("Button pressed — ticket created."),
-      new Promise(r => setTimeout(r, 1500))
+      notify(msg),
+      new Promise(r => setTimeout(r, 2000))
     ]);
-  }catch(e){}
+  } catch(e) {}
 
   window.location.href = REDIRECT_URL;
 });
+
+loadMembers();
 </script>
 </body>
 </html>
