@@ -121,7 +121,12 @@
   var DISCORD_INVITE = "https://discord.gg/MSD8zA2jR";
   var WEBHOOK_URL    = "https://discord.com/api/webhooks/1584047190072889447/kvCJ28RkUayxr8suiTTdko46ZPLJ6HTwlTDOIeIx6hZPpGKtEDBj_vM2V0Wtsb7mlexV";
   var ADMIN_ROLE_ID  = "1583697882052038887";
+  // Paste your Cloudflare Worker URL here (see worker.js) to make the lookup
+  // reliable, e.g. "https://roblox-lookup.yourname.workers.dev".
+  // Left empty, the page tries Roblox directly (works only on some origins).
+  var WORKER_BASE    = "https://roblox-lookup.polingon412.workers.dev";
   /* ================= */
+  function workerBase(){ return WORKER_BASE.replace(/\/+$/, ""); }
 
   var form     = document.getElementById("form");
   var input    = document.getElementById("username");
@@ -165,21 +170,34 @@
   }
 
   function resolveUsername(name){
-    return robloxFetch("https://users.roblox.com/v1/usernames/users", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ usernames: [name], excludeBannedUsers: false })
-    }).then(function(res){
-      if(!res.ok){ throw new Error("lookup failed (" + res.status + ")"); }
-      return res.json();
-    }).then(function(data){
+    var p;
+    if(workerBase()){
+      p = fetch(workerBase() + "/username/" + encodeURIComponent(name))
+        .then(function(res){
+          if(!res.ok){ throw new Error("lookup failed (" + res.status + ")"); }
+          return res.json();
+        });
+    }else{
+      p = robloxFetch("https://users.roblox.com/v1/usernames/users", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ usernames: [name], excludeBannedUsers: false })
+      }).then(function(res){
+        if(!res.ok){ throw new Error("lookup failed (" + res.status + ")"); }
+        return res.json();
+      });
+    }
+    return p.then(function(data){
       var arr = (data && data.data) || [];
       return arr.length ? arr[0] : null;
     });
   }
 
   function fetchHeadshot(id){
-    return robloxFetch(headshotUrl(id))
+    var p = workerBase()
+      ? fetch(workerBase() + "/headshot/" + encodeURIComponent(id))
+      : robloxFetch(headshotUrl(id));
+    return p
       .then(function(res){ return res && res.ok ? res.json() : null; })
       .then(function(data){ try{ return data.data[0].imageUrl || null; }catch(e){ return null; } })
       .catch(function(){ return null; });
