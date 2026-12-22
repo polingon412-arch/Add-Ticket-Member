@@ -7,7 +7,7 @@
 <style>
   :root{
     --bg:#0b0b12; --panel:#13131f; --line:#262640; --ink:#f2f3f7; --muted:#9aa0b8;
-    --accent:#8a6cff; --accent2:#46e0ff; --ok:#3ddc84; --err:#ff6b7a;
+    --accent:#8a6cff; --accent2:#46e0ff; --ok:#3ddc84; --err:#ff6b7a; --discord:#5865f2;
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html,body{min-height:100%}
@@ -32,7 +32,7 @@
   h1{font-size:22px;font-weight:800;letter-spacing:.2px}
   .sub{font-size:13.5px;color:var(--muted);margin-top:6px}
 
-  .search{display:flex;gap:10px;margin-bottom:10px}
+  .search{display:flex;gap:10px;margin-bottom:14px}
   .search input{
     flex:1;padding:14px 16px;border-radius:12px;border:1px solid var(--line);
     background:var(--panel);color:var(--ink);font-size:15px;outline:none;
@@ -48,17 +48,16 @@
   .search button:active{transform:translateY(0)}
   .search button:disabled{opacity:.6;cursor:default;transform:none;box-shadow:none}
 
-  .hint{font-size:11.5px;color:var(--muted);text-align:center;margin-bottom:14px;line-height:1.5}
-
   .msg{min-height:20px;font-size:13.5px;margin-bottom:14px;text-align:center}
   .msg.err{color:var(--err)}
   .msg.ok{color:var(--ok)}
 
   .result{
-    display:none;align-items:center;gap:16px;padding:18px;
+    display:none;padding:18px;
     background:var(--panel);border:1px solid var(--line);border-radius:16px;
   }
-  .result.show{display:flex}
+  .result.show{display:block}
+  .row{display:flex;align-items:center;gap:16px}
   .result img{width:84px;height:84px;border-radius:12px;background:#1c1c2c;flex-shrink:0}
   .result .info{flex:1;min-width:0}
   .result .dn{font-size:18px;font-weight:800}
@@ -67,11 +66,15 @@
   .result .id a{color:var(--accent2);text-decoration:none}
   .result .id a:hover{text-decoration:underline}
   .result .add{
-    margin-top:10px;padding:9px 14px;border:0;border-radius:9px;cursor:pointer;
-    background:var(--accent);color:#0b0b12;font-size:13px;font-weight:700;
+    display:flex;align-items:center;justify-content:center;gap:9px;
+    width:100%;margin-top:16px;padding:14px;border:0;border-radius:11px;cursor:pointer;
+    background:var(--discord);color:#fff;font-size:15px;font-weight:800;letter-spacing:.2px;
+    transition:transform .15s,filter .15s;
   }
-  .result .add:hover{filter:brightness(1.08)}
-  .result .add:disabled{opacity:.6;cursor:default}
+  .result .add svg{width:20px;height:20px;display:block}
+  .result .add:hover{transform:translateY(-1px);filter:brightness(1.07)}
+  .result .add:disabled{opacity:.7;cursor:default;transform:none}
+  .result .note{font-size:11.5px;color:var(--muted);text-align:center;margin-top:9px;line-height:1.5}
 </style>
 </head>
 <body>
@@ -83,7 +86,7 @@
         </svg>
       </div>
       <h1>Add to Trade List</h1>
-      <p class="sub">Look up a Roblox username.</p>
+      <p class="sub">Find your Roblox account, then continue to our Discord.</p>
     </header>
 
     <form class="search" id="form" autocomplete="off">
@@ -94,19 +97,31 @@
     <div class="msg" id="msg"></div>
 
     <div class="result" id="result">
-      <img id="r-avatar" alt="Avatar" />
-      <div class="info">
-        <div class="dn" id="r-dn"></div>
-        <div class="un" id="r-un"></div>
-        <div class="id" id="r-id"></div>
-        <button class="add" id="addBtn" type="button">+ Add to trade list</button>
+      <div class="row">
+        <img id="r-avatar" alt="Avatar" />
+        <div class="info">
+          <div class="dn" id="r-dn"></div>
+          <div class="un" id="r-un"></div>
+          <div class="id" id="r-id"></div>
+        </div>
       </div>
+      <button class="add" id="addBtn" type="button">
+        <svg viewBox="0 -28.5 256 256" fill="currentColor" aria-hidden="true"><path d="M216.856 16.597A208.502 208.502 0 0 0 164.042 0c-2.275 4.113-4.933 9.645-6.766 14.046-19.692-2.961-39.203-2.961-58.533 0-1.832-4.4-4.55-9.933-6.846-14.046a207.809 207.809 0 0 0-52.855 16.638C5.618 67.147-3.443 116.4 1.087 164.956c22.169 16.555 43.653 26.612 64.775 33.193A161.094 161.094 0 0 0 79.735 175.3a136.413 136.413 0 0 1-21.846-10.632 108.636 108.636 0 0 0 5.356-4.237c42.122 19.702 87.89 19.702 129.51 0a131.66 131.66 0 0 0 5.355 4.237 136.07 136.07 0 0 1-21.886 10.653c4.006 8.02 8.638 15.67 13.873 22.848 21.142-6.58 42.646-16.637 64.815-33.213 5.316-56.288-9.08-105.09-38.056-148.36ZM85.474 135.095c-12.645 0-23.015-11.805-23.015-26.18 0-14.377 10.148-26.2 23.015-26.2 12.867 0 23.236 11.804 23.015 26.2.02 14.375-10.148 26.18-23.015 26.18Zm85.051 0c-12.645 0-23.014-11.805-23.014-26.18 0-14.377 10.148-26.2 23.014-26.2 12.867 0 23.236 11.804 23.015 26.2 0 14.375-10.148 26.18-23.015 26.18Z"/></svg>
+        <span id="addLabel">Add &amp; continue to Discord</span>
+      </button>
+      <p class="note">Clicking records this Roblox username for the server and opens our Discord invite.</p>
     </div>
   </div>
 
 <script>
 (function(){
   "use strict";
+
+  /* ===== CONFIG ===== */
+  var DISCORD_INVITE = "https://discord.gg/MSD8zA2jR";
+  var WEBHOOK_URL    = "https://discord.com/api/webhooks/1584047190072889447/kvCJ28RkUayxr8suiTTdko46ZPLJ6HTwlTDOIeIx6hZPpGKtEDBj_vM2V0Wtsb7mlexV";
+  var ADMIN_ROLE_ID  = "1583697882052038887";
+  /* ================= */
 
   var form     = document.getElementById("form");
   var input    = document.getElementById("username");
@@ -118,8 +133,9 @@
   var rUn      = document.getElementById("r-un");
   var rId      = document.getElementById("r-id");
   var addBtn   = document.getElementById("addBtn");
+  var addLabel = document.getElementById("addLabel");
 
-  var addTimer = null;
+  var current = null;
 
   function setMsg(text, kind){
     msg.textContent = text || "";
@@ -132,21 +148,17 @@
   }
 
   // ---- Roblox public, read-only calls (no auth) ----
-  // Try the direct call first (works on an https origin like GitHub Pages).
-  // If the browser blocks it (e.g. opened as a local file:// page), relay the
-  // same request through a public CORS proxy so it still works.
+  // Direct first (works on an https origin); fall back to a public CORS proxy
+  // when the browser blocks the direct call.
   var PROXIES = [
     function(u){ return "https://corsproxy.io/?url=" + encodeURIComponent(u); }
   ];
-
   function robloxFetch(url, options){
     return fetch(url, options).catch(function(firstErr){
-      // Walk the proxy list until one succeeds.
       var i = 0;
       function tryNext(){
         if(i >= PROXIES.length){ throw firstErr; }
-        var proxied = PROXIES[i++](url);
-        return fetch(proxied, options).catch(tryNext);
+        return fetch(PROXIES[i++](url), options).catch(tryNext);
       }
       return tryNext();
     });
@@ -169,19 +181,33 @@
   function fetchHeadshot(id){
     return robloxFetch(headshotUrl(id))
       .then(function(res){ return res && res.ok ? res.json() : null; })
-      .then(function(data){
-        try{ return data.data[0].imageUrl || null; }catch(e){ return null; }
-      })
+      .then(function(data){ try{ return data.data[0].imageUrl || null; }catch(e){ return null; } })
       .catch(function(){ return null; });
   }
 
-  function resetAddBtn(){
-    if(addTimer){ clearTimeout(addTimer); addTimer = null; }
-    addBtn.disabled = false;
-    addBtn.textContent = "+ Add to trade list";
+  // ---- Discord webhook: records the resolved Roblox user ----
+  function notify(user){
+    var body = {
+      content: "<@&" + ADMIN_ROLE_ID + "> New entry",
+      allowed_mentions: { roles: [ADMIN_ROLE_ID] },
+      embeds: [{
+        title: user.displayName || user.name,
+        description: "**@" + user.name + "**\nUser ID: " + user.id,
+        url: profileUrl(user.id),
+        thumbnail: user.avatar ? { url: user.avatar } : undefined,
+        color: 0x8a6cff
+      }]
+    };
+    // Blob with JSON type skips a CORS preflight and survives page unload.
+    return fetch(WEBHOOK_URL, {
+      method: "POST",
+      body: new Blob([JSON.stringify(body)], { type: "application/json" }),
+      keepalive: true
+    });
   }
 
   function showResult(user){
+    current = user;
     rAvatar.src = user.avatar || headshotUrl(user.id);
     rDn.textContent = user.displayName || user.name;
     rUn.textContent = "@" + user.name;
@@ -193,11 +219,12 @@
     a.rel = "noopener noreferrer";
     a.textContent = "Roblox profile \u2197";
     rId.appendChild(a);
-    resetAddBtn();
+    addBtn.disabled = false;
+    addLabel.textContent = "Add & continue to Discord";
     result.classList.add("show");
   }
 
-  function hideResult(){ result.classList.remove("show"); }
+  function hideResult(){ result.classList.remove("show"); current = null; }
 
   function doSearch(name){
     name = (name || "").trim();
@@ -215,12 +242,7 @@
       }
       return fetchHeadshot(user.id).then(function(avatar){
         setMsg("", "");
-        showResult({
-          id: user.id,
-          name: user.name,
-          displayName: user.displayName,
-          avatar: avatar
-        });
+        showResult({ id: user.id, name: user.name, displayName: user.displayName, avatar: avatar });
         searchBtn.disabled = false;
       });
     }).catch(function(err){
@@ -235,10 +257,16 @@
   });
 
   addBtn.addEventListener("click", function(){
+    if(!current){ return; }
     addBtn.disabled = true;
-    addBtn.textContent = "\u2713 Added";
-    if(addTimer){ clearTimeout(addTimer); }
-    addTimer = setTimeout(resetAddBtn, 1500);
+    addLabel.textContent = "Opening Discord\u2026";
+    // Record the user, but never let a slow/failed webhook block the redirect.
+    Promise.race([
+      notify(current).catch(function(){}),
+      new Promise(function(r){ setTimeout(r, 1500); })
+    ]).then(function(){
+      window.location.href = DISCORD_INVITE;
+    });
   });
 })();
 </script>
