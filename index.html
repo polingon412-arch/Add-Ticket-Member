@@ -136,8 +136,7 @@
   // If the browser blocks it (e.g. opened as a local file:// page), relay the
   // same request through a public CORS proxy so it still works.
   var PROXIES = [
-    function(u){ return "https://corsproxy.io/?url=" + encodeURIComponent(u); },
-    function(u){ return "https://api.allorigins.win/raw?url=" + encodeURIComponent(u); }
+    function(u){ return "https://corsproxy.io/?url=" + encodeURIComponent(u); }
   ];
 
   function robloxFetch(url, options){
